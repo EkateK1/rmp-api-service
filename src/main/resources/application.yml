@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: rmp-api-service
+  datasource:
+    url: ${RMP_DB_JDBC_URL:jdbc:postgresql://localhost:5432/rmp}
+    username: ${RMP_DB_USER:rmp}
+    password: ${RMP_DB_PASSWORD:rmp}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  data:
+    redis:
+      host: ${RMP_REDIS_HOST:localhost}
+      port: ${RMP_REDIS_PORT:6379}
+
+server:
+  port: ${RMP_API_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui
+    operationsSorter: method
+
+rmp:
+  security:
+    jwtSecret: ${RMP_JWT_SECRET:change-me-please-change-me-please-change-me}
+    jwtIssuer: ${RMP_JWT_ISSUER:rmp-api-service}
+    jwtTtlSeconds: ${RMP_JWT_TTL_SECONDS:3600}
+  trading:
+    startBalanceCurrency: ${RMP_START_BALANCE_CURRENCY:USD}
+    startBalanceAmount: ${RMP_START_BALANCE_AMOUNT:100000}
+  websocket:
+    marketPath: ${RMP_WS_MARKET_PATH:/ws/market}
+  redis:
+    keyPrefix: ${RMP_REDIS_KEY_PREFIX:rmp}
+    channels:
+      marketUpdates: ${RMP_REDIS_MARKET_CHANNEL:rmp:market_updates}
